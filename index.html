@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cỏ Bốn Lá May Mắn</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #e8ffe8, #c8f7c5);
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 24px;
+    }
+
+    h1 {
+      margin-bottom: 8px;
+      color: #1f5d2b;
+      font-size: 2rem;
+    }
+
+    p {
+      color: #2f6f3b;
+      margin-bottom: 32px;
+      font-size: 1.05rem;
+    }
+
+    .clover {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 28px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .leaf {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      background: #2fb344;
+      border-radius: 50% 50% 45% 45%;
+      box-shadow: inset -8px -8px 0 rgba(0,0,0,0.08);
+    }
+
+    .leaf::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 50%;
+      top: 16px;
+      left: 18px;
+    }
+
+    .top {
+      top: 18px;
+      left: 65px;
+    }
+
+    .right {
+      top: 65px;
+      right: 18px;
+    }
+
+    .bottom {
+      bottom: 18px;
+      left: 65px;
+    }
+
+    .left {
+      top: 65px;
+      left: 18px;
+    }
+
+    .stem {
+      position: absolute;
+      width: 14px;
+      height: 110px;
+      background: #1f8f3a;
+      left: 103px;
+      top: 118px;
+      border-radius: 10px;
+      transform: rotate(28deg);
+      transform-origin: top center;
+      z-index: -1;
+    }
+
+    button {
+      border: none;
+      background: #1f8f3a;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    button:hover {
+      background: #176d2c;
+      transform: scale(1.05);
+    }
+
+    .message {
+      margin-top: 18px;
+      font-weight: bold;
+      color: #14532d;
+      min-height: 24px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🍀 Cỏ Bốn Lá May Mắn</h1>
+    
+
+    <div class="clover">
+      <div class="leaf top"></div>
+      <div class="leaf right"></div>
+      <div class="leaf bottom"></div>
+      <div class="leaf left"></div>
+      <div class="stem"></div>
+    </div>
+
+    <button onclick="showLuck()">Nhận lời chúc may mắn từ trantuantu</button>
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    const wishes = [
+      'Hôm nay bạn sẽ gặp may mắn nhỏ nhưng vui.',
+      ,
+      'Một cơ hội tốt đang đến gần bạn.',
+      'Kiên trì thêm một chút, kết quả sẽ đẹp.',
+      'Bạn đang đi đúng hướng rồi đó!'
+    ];
+
+    function showLuck() {
+      const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+      document.getElementById('message').textContent = randomWish;
+    }
+  </script>
+</body>
+</html>
